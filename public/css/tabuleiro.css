@@ -20,6 +20,8 @@
     grid-template-rows: repeat(8, 1fr);
     aspect-ratio: 1/1;
     border: 2px solid #333;
+
+    transition: opacity 0.3s ease-in-out;
 }
 
 /* Estilo da barra esquerda com os números */
@@ -91,4 +93,9 @@
 .invisivel {
     opacity: 0;
     pointer-events: none;
+}
+
+.esmaecido {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
 }

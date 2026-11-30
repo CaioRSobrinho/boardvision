@@ -4,20 +4,25 @@ import { Tabuleiro } from './tabuleiro.js';
 import { Cronometro } from './cronometro.js';
 
 const elementoAlvo = document.getElementById('coordenada-alvo');
-const containerTabuleiro = document.getElementById('tabuleiro-container');
 const elementoAcerto = document.getElementById('qtd-acertos');
 const elementoSequencia = document.getElementById('qtd-sequencia');
+
+const containerTabuleiro = document.getElementById('tabuleiro-container');
+const tempoRestante = document.getElementById('tempo-restante');
+
 const modalFimJogo = document.getElementById('modal-fim-jogo');
-const btnRestartModal = document.getElementById('btn-restart-modal');
 const modalPontos = document.getElementById('modal-pontos');
 const modalErros = document.getElementById('modal-erros');
 const modalStreak = document.getElementById('modal-streak');
 const modalPrecisao = document.getElementById('modal-precisao');
-const tempoRestante = document.getElementById('tempo-restante');
+
+const coordenadaNumeros = document.getElementById('rotulos-numeros');
+const coordenadaLetras = document.getElementById('rotulos-letras');
+
 const btnIniciar = document.getElementById('btn-iniciar');
 const btnModoCego = document.getElementById('btn-modo-cego');
-const cordenadaNumeros = document.getElementById('rotulos-numeros');
-const coordenadaLetras = document.getElementById('rotulos-letras');
+const btnRestartModal = document.getElementById('btn-restart-modal');
+const btnGirar = document.getElementById('btn-girar-tabuleiro');
 
 const relogioPartida = new Cronometro(
     10,
@@ -27,7 +32,7 @@ const relogioPartida = new Cronometro(
     },
     () => {
         containerTabuleiro.removeEventListener('click', lidarComCliqueTabuleiro);
-        
+
         const stats = obterEstatisticasFinais();
 
         modalPontos.textContent = stats.pontos;
@@ -72,11 +77,8 @@ function lidarComCliqueTabuleiro(event) {
     }
 }
 
-if (containerTabuleiro) {
-    const meuTabuleiro = new Tabuleiro(containerTabuleiro);
-
-    meuTabuleiro.renderizar();
-}
+const meuTabuleiro = new Tabuleiro(containerTabuleiro, coordenadaNumeros, coordenadaLetras);
+meuTabuleiro.renderizar();
 
 atualizarRodadaNaTela();
 
@@ -84,7 +86,7 @@ btnIniciar.addEventListener('click', () => {
     btnIniciar.disabled = true;
 
     relogioPartida.reset();
-    
+
     resetarPlacar()
     elementoAcerto.textContent = 0;
     elementoSequencia.textContent = 0;
@@ -97,7 +99,7 @@ btnRestartModal.addEventListener('click', () => {
     modalFimJogo.classList.add('oculto');
 
     relogioPartida.reset();
-    
+
     resetarPlacar();
     elementoAcerto.textContent = 0;
     elementoSequencia.textContent = 0;
@@ -109,5 +111,9 @@ btnRestartModal.addEventListener('click', () => {
 });
 
 btnModoCego.addEventListener('click', () => {
-    cordenadaNumeros.classList.toggle('invisivel');coordenadaLetras.classList.toggle('invisivel');
+    coordenadaNumeros.classList.toggle('invisivel'); coordenadaLetras.classList.toggle('invisivel');
+});
+
+btnGirar.addEventListener('click', () => {
+    meuTabuleiro.girar();
 });
